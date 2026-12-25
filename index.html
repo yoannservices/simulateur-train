@@ -1,0 +1,57 @@
+<!doctype html>
+<html class="sim" lang="fr" data-cat="loisirs" data-lod="4" data-hk-skip="map compass pause" data-hk-menu="#modal:not([hidden]), #setup:not([hidden])">
+<head>
+<meta charset="utf-8">
+<meta name="version" content="1.0.0">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Simulateur de train</title>
+<meta name="description" content="Simulateur de conduite ferroviaire : composez votre train, choisissez votre itinéraire en France et conduisez avec une vraie signalisation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="./assets/theme.css">
+<link rel="stylesheet" href="./assets/simulateur.css" />
+<script src="./assets/loader.js" data-name="Simulateur de train" data-driving="rail-express" data-description="Prépare ton train, trace ton itinéraire et conduis-le en respectant signaux et arrêts." data-controls="# Touches de base|Z / S : traction · frein|C : cabine ou vue extérieure|Échap : pause|# Touches du jeu|Q / D : aiguillages|K : avertisseur · U : urgence|P : portes|Tab : check-list|M : documents|Manette : RT traction · LT freiner · LB desserrer · stick gauche manipulateur · stick droit regarder · RB VACMA · A acquitter KVB · X klaxon · Y vue · croix haut portes · croix bas urgence · Start pause" data-preload="../../assets/models/loco-sd40.glb|../../assets/models/passenger-wagon.glb|../../assets/models/tank-wagon-8axle.glb"></script>
+<script src="./assets/driving-base.js"></script>
+<script src="https://yoannservices.github.io/assets/site.js" data-project="loisirs/simulateur-train/index.html"></script>
+<script src="./assets/gamepad.js" data-profile="rail"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════ ACCUEIL ET CHOIX (tableau de gare) ═══════════ -->
+<section id="setup">
+  <header class="su-head">
+    <div class="su-brand">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="5" width="30" height="30" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="14" y="11" width="20" height="10" rx="2" fill="currentColor" opacity=".35"/><circle cx="17" cy="28" r="2.5" fill="currentColor"/><circle cx="31" cy="28" r="2.5" fill="currentColor"/><path d="M13 35l-5 9M35 35l5 9M10 41h28" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div><h1>Simulateur de train</h1><p>Composez votre train, tracez votre ligne, prenez le service.</p></div>
+    </div>
+    <ol class="su-steps" id="suSteps">
+      <li data-step="0">Voyage</li><li data-step="1">Engin moteur</li><li data-step="2">Composition</li><li data-step="3">Itinéraire</li><li data-step="4">Départ</li>
+    </ol>
+    <button class="btn ghost" id="suSet" type="button">Réglages</button>
+  </header>
+  <main class="su-body" id="suBody"></main>
+  <footer class="su-foot">
+    <button class="btn ghost" id="suPrev" type="button">← Retour</button>
+    <div class="su-summary" id="suSummary"></div>
+    <button class="btn ghost" id="suQuit" type="button" data-quit>Quitter</button>
+    <button class="btn primary" id="suNext" type="button">Jouer</button>
+  </footer>
+</section>
+
+<!-- ═══════════ JEU ═══════════ -->
+<section id="game" hidden>
+  <div id="view"></div>
+  <div id="hud"></div>
+  <aside id="checklist"></aside>
+  <div id="pupitre"></div>
+  <div id="toasts"></div>
+</section>
+
+<div id="modal" hidden><div class="md-box" role="dialog" aria-modal="true"></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js"}}</script>
+<script type="module" src="./assets/three-compat.js" data-scripts="js/data.js,js/track.js,js/sim.js,js/audio.js,js/models.js,./assets/building-kit.js,./assets/props-kit.js,js/world.js,js/cab.js,js/setup.js,js/main.js"></script>
+</body>
+</html>
